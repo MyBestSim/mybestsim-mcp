@@ -4,9 +4,15 @@
 
 # MyBestSim MCP server
 
-Compare prepaid travel eSIM plans by destination, data allowance and trip length, and plan eSIMs for multi-country trips, from any AI assistant that supports the [Model Context Protocol](https://modelcontextprotocol.io/).
+MyBestSim is an independent comparator of prepaid travel eSIM plans. It is not owned by any eSIM provider and does not sell eSIMs itself. It compares plans from more than 30 providers across 234 destinations, with prices refreshed daily, and knows more than 500 eSIM providers.
 
-[MyBestSim](https://mybestsim.com/?utm_source=github&utm_medium=mcp-directory&utm_campaign=mybestsim-mcp) is an independent comparator of prepaid travel eSIM plans. This hosted MCP server gives an assistant read-only access to the plans listed on the comparison pages of mybestsim.com.
+Ask in plain words, like "10 GB for two weeks in Japan" or "the cheapest plan for Italy, Switzerland and France". The app can find and compare plans by data, trip length, unlimited data, budget, 5G or hotspot; plan a trip through several countries; give typical prices for a destination; show the full detail of a plan; and describe a provider with company facts, public ratings and reviews. MyBestSim also runs its own hands-on tests of providers (installation, network speed, support), and the app shares their results.
+
+Plans are chosen and ranked by what you ask for, with the same rules for every provider.
+
+Free for travellers, no account needed. MyBestSim is paid a commission by providers when someone buys through its site; this never changes the results. Each plan links to the MyBestSim page for the destination, and you buy on the provider's own site. Prices are indicative.
+
+Website: [mybestsim.com](https://mybestsim.com/?utm_source=github&utm_medium=mcp-directory&utm_campaign=mybestsim-mcp)
 
 | | |
 | --- | --- |
@@ -22,10 +28,11 @@ This repository only documents the hosted server and holds its registry metadata
 
 | Tool | What it does |
 | --- | --- |
-| `search_esim_plans` | Shortlists eSIM plans for one country or region. Filters: data allowance (or a light, standard or heavy daily use), trip length, unlimited data, maximum price, 5G, hotspot, calls and SMS. Returns up to 10 plans, at most 2 per provider, with data, validity, price in USD (and EUR when known) and the link to the comparison page. |
-| `plan_trip_esim` | Plans a trip through several countries or regions (up to 8 stages, in travel order). Compares, at the real total price, one eSIM covering every stage against one eSIM per stage and the combinations in between, then recommends an option. |
-| `get_destination_overview` | Summarises the eSIM market for a destination: number of plans and providers listed, lowest price, lowest price per GB, lowest priced unlimited plan, and available validities. |
-| `get_esim_plan` | Returns the detail of one plan found by the tools above: coverage (country count, region), features, validity and price. |
+| `search_esim_plans` | Searches plans for one country or region. Filters: data allowance (or a light, standard or heavy daily use), trip length, unlimited data, maximum price, 5G, hotspot, calls and SMS. Returns up to 10 plans, at most 2 per provider, with data, validity, price and a link to the MyBestSim page of the destination, opening on the plan. |
+| `plan_trip_esim` | Plans a trip through several countries or regions (up to 8 stages, in travel order). Compares, with the total price of each, one eSIM covering every stage, one eSIM per stage and the combinations in between, then recommends an option. |
+| `get_destination_overview` | Gives typical prices for a destination: number of plans and providers compared, median, lowest and highest price of six standard packages, median price per GB, cheapest plan, lowest price per GB, cheapest unlimited plan and available validities. |
+| `get_esim_plan` | Returns the detail of one plan found by the tools above: coverage (country count, region), features, data allowance, validity and price. |
+| `get_esim_provider` | Returns the profile of one provider: company facts, plan features, App Store and Google Play ratings, a few public reviews in their original wording (without author names) and the results of the MyBestSim hands-on test when one has been validated. The full test detail is served to the AI platforms recognized by the server addresses their publishers make public; other clients receive a summary (whether the provider was tested, its overall score and the test dates). No prices and no ranking. |
 
 All tools are annotated `readOnlyHint: true` and `destructiveHint: false`.
 
@@ -67,6 +74,14 @@ claude mcp add --transport http mybestsim https://mcp.mybestsim.com/mcp
 3. Choose "No authentication".
 
 Results that come from `search_esim_plans` and `plan_trip_esim` are also shown as a visual card in ChatGPT.
+
+### Gemini CLI
+
+This repository is also a Gemini CLI extension ([`gemini-extension.json`](gemini-extension.json)):
+
+```bash
+gemini extensions install https://github.com/MyBestSim/mybestsim-mcp
+```
 
 ### Cursor
 
@@ -133,32 +148,24 @@ Point a Streamable HTTP client at `https://mcp.mybestsim.com/mcp`. The server an
 
 ## Example questions
 
-- "I need an eSIM for 10 days in Japan with at least 5 GB of data."
-- "Two weeks in France, Italy and Spain: one eSIM for the whole trip, or one per country?"
+- "10 GB for two weeks in Japan."
+- "The cheapest plan for Italy, Switzerland and France."
 - "What does a travel eSIM usually cost in Thailand?"
+- "Is Airalo reliable? What do its users say?"
 
 When the trip length or the data need is missing, the server assumes a 7-day trip with standard use and says so in its answer, so the assistant can ask you and refine.
 
 ## Limitations
 
 - Prices are indicative. They come from provider catalogs refreshed daily and can change on the provider's site before checkout.
-- Nothing can be bought inside the conversation. Each result links to the MyBestSim comparison page for the destination, where you compare and continue to the provider's own site.
+- Nothing can be bought inside the conversation. Each plan links to the MyBestSim comparison page for the destination, where you compare and continue to the provider's own site.
 - MyBestSim does not sell, activate or support eSIMs. Covered: prepaid travel eSIMs for visitors. Not covered: domestic or resident mobile plans.
 - Unlimited plans are shown as "Unlimited". Check the provider's fair use terms before buying.
 - The endpoint is rate limited to protect the service.
 
-## Affiliation and ranking
+## Privacy
 
-MyBestSim earns a commission when a traveler buys through its links.
-
-Results are the plans listed on the MyBestSim comparison page that each link opens. The server ranks them only by the request (price, value for the data need, data or validity): no paid placement changes their order.
-
-Which plans a page lists follows the comparator's rules: near-identical plans from one provider may be shown once, and when plans from different providers are comparable, the page may keep only the one from a provider that earns MyBestSim more, sometimes at a higher price. A plan that a provider pays to feature is never removed by these rules, and it gets no better rank from the server.
-
-## Documentation and privacy
-
-- Documentation: [MyBestSim in ChatGPT and Claude](https://mybestsim.com/en/mybestsim-in-chatgpt-and-claude/?utm_source=github&utm_medium=mcp-directory&utm_campaign=mybestsim-mcp)
-- Privacy: [privacy policy, MyBestSim app for ChatGPT and Claude](https://mybestsim.com/en/privacy-policy/?utm_source=github&utm_medium=mcp-directory&utm_campaign=mybestsim-mcp#mybestsim-app-chatgpt-claude)
+- [Privacy policy, MyBestSim app for ChatGPT and Claude](https://mybestsim.com/en/privacy-policy/?utm_source=github&utm_medium=mcp-directory&utm_campaign=mybestsim-mcp#mybestsim-app-chatgpt-claude)
 
 The server does not require an account and does not ask for personal data. Technical request data, such as the IP address used for rate limiting, is handled as described in the privacy policy.
 
@@ -168,4 +175,4 @@ Open an issue in this repository, or use the contact details on [mybestsim.com](
 
 ## License
 
-The text of this README, `llms-install.md` and the configuration files in this repository (`server.json` and the JSON snippets above) are released under the [MIT License](LICENSE). The MyBestSim name, logo and the hosted service are not covered by this license.
+The text of this README, `llms-install.md` and the configuration files in this repository (`server.json`, `gemini-extension.json` and the JSON snippets above) are released under the [MIT License](LICENSE). The MyBestSim name, logo and the hosted service are not covered by this license.
