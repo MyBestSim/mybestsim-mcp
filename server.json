@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.mybestsim/esim-comparator",
   "title": "MyBestSim eSIM comparator",
-  "description": "Compare prepaid travel eSIM plans by destination, data and trip length; plan multi-country trips.",
-  "version": "1.1.0",
+  "description": "Independent comparator of prepaid travel eSIM plans from more than 30 providers, 234 destinations.",
+  "version": "1.2.0",
   "websiteUrl": "https://mybestsim.com",
   "icons": [
     {
