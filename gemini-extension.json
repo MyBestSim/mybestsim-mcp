@@ -1,7 +1,7 @@
 {
   "name": "mybestsim",
-  "version": "1.2.0",
-  "description": "MyBestSim is an independent comparator of prepaid travel eSIM plans. It is not owned by any eSIM provider and does not sell eSIMs itself. It compares plans from more than 30 providers across 234 destinations, with prices refreshed daily, and knows more than 500 eSIM providers.",
+  "version": "1.5.1",
+  "description": "MyBestSim is an independent comparator of prepaid travel eSIM plans. It helps people find the right eSIM for their trip, based on their needs and their profile. It is not owned by any eSIM provider and does not sell eSIMs itself. It compares plans from more than 30 providers across 234 destinations, with prices refreshed daily, and knows more than 500 eSIM providers.",
   "mcpServers": {
     "mybestsim": {
       "url": "https://mcp.mybestsim.com/mcp",

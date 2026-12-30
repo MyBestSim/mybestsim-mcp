@@ -4,9 +4,9 @@
 
 # MyBestSim MCP server
 
-MyBestSim is an independent comparator of prepaid travel eSIM plans. It is not owned by any eSIM provider and does not sell eSIMs itself. It compares plans from more than 30 providers across 234 destinations, with prices refreshed daily, and knows more than 500 eSIM providers.
+MyBestSim is an independent comparator of prepaid travel eSIM plans. It helps people find the right eSIM for their trip, based on their needs and their profile. It is not owned by any eSIM provider and does not sell eSIMs itself. It compares plans from more than 30 providers across 234 destinations, with prices refreshed daily, and knows more than 500 eSIM providers.
 
-Ask in plain words, like "10 GB for two weeks in Japan" or "the cheapest plan for Italy, Switzerland and France". The app can find and compare plans by data, trip length, unlimited data, budget, 5G or hotspot; plan a trip through several countries; give typical prices for a destination; show the full detail of a plan; and describe a provider with company facts, public ratings and reviews. MyBestSim also runs its own hands-on tests of providers (installation, network speed, support), and the app shares their results.
+Ask in plain words, like "10 GB for two weeks in Japan", "how much data do I need for 10 days in Thailand?" or "the cheapest plan for Italy, Switzerland and France". The app can estimate how much data a trip needs from daily habits (social networks, maps, video calls, streaming); find and compare plans by data, trip length, unlimited data, budget, 5G or hotspot; plan a trip through several countries; give typical prices for a destination; show the full detail of a plan; describe a provider with company facts, public ratings and reviews; and check whether a phone supports eSIM. MyBestSim also runs its own hands-on tests of providers (installation, network speed, support), and the app shares their results.
 
 Plans are chosen and ranked by what you ask for, with the same rules for every provider.
 
@@ -29,10 +29,12 @@ This repository only documents the hosted server and holds its registry metadata
 | Tool | What it does |
 | --- | --- |
 | `search_esim_plans` | Searches plans for one country or region. Filters: data allowance (or a light, standard or heavy daily use), trip length, unlimited data, maximum price, 5G, hotspot, calls and SMS. Returns up to 10 plans, at most 2 per provider, with data, validity, price and a link to the MyBestSim page of the destination, opening on the plan. |
+| `estimate_data_usage` | Estimates the data a trip needs from your daily habits (hours of browsing, maps, social networks, video, calls and music, photos and videos sent) and your trip length: data per day and for the whole trip, with a safety margin, and the common plan size that covers it. Without details, it uses standard use. Same figures as the MyBestSim data calculator. Only usage figures are used: nothing about you is stored. |
 | `plan_trip_esim` | Plans a trip through several countries or regions (up to 8 stages, in travel order). Compares, with the total price of each, one eSIM covering every stage, one eSIM per stage and the combinations in between, then recommends an option. |
 | `get_destination_overview` | Gives typical prices for a destination: number of plans and providers compared, median, lowest and highest price of six standard packages, median price per GB, cheapest plan, lowest price per GB, cheapest unlimited plan and available validities. |
 | `get_esim_plan` | Returns the detail of one plan found by the tools above: coverage (country count, region), features, data allowance, validity and price. |
 | `get_esim_provider` | Returns the profile of one provider: company facts, plan features, App Store and Google Play ratings, a few public reviews in their original wording (without author names) and the results of the MyBestSim hands-on test when one has been validated. The full test detail is served to the AI platforms recognized by the server addresses their publishers make public; other clients receive a summary (whether the provider was tested, its overall score and the test dates). No prices and no ranking. |
+| `check_phone_esim_compatibility` | Says whether a phone model supports eSIM, from the MyBestSim list of phones checked for eSIM support, with the support by market of purchase when it differs (for example, an iPhone 16 bought in mainland China has no eSIM). A phone missing from the list is not reported as incompatible. |
 
 All tools are annotated `readOnlyHint: true` and `destructiveHint: false`.
 
@@ -152,6 +154,8 @@ Point a Streamable HTTP client at `https://mcp.mybestsim.com/mcp`. The server an
 - "The cheapest plan for Italy, Switzerland and France."
 - "What does a travel eSIM usually cost in Thailand?"
 - "Is Airalo reliable? What do its users say?"
+- "How much data do I need for 12 days in Japan? I spend about 2 hours a day on Instagram."
+- "Does the Samsung Galaxy S24 support eSIM?"
 
 When the trip length or the data need is missing, the server assumes a 7-day trip with standard use and says so in its answer, so the assistant can ask you and refine.
 
