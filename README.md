@@ -33,10 +33,12 @@ This repository only documents the hosted server and holds its registry metadata
 | `plan_trip_esim` | Plans a trip through several countries or regions (up to 8 stages, in travel order). Compares, with the total price of each, one eSIM covering every stage, one eSIM per stage and the combinations in between, then recommends an option. |
 | `get_destination_overview` | Gives typical prices for a destination: number of plans and providers compared, median, lowest and highest price of six standard packages, median price per GB, cheapest plan, lowest price per GB, cheapest unlimited plan and available validities. |
 | `get_esim_plan` | Returns the detail of one plan found by the tools above: coverage (country count, region), features, data allowance, validity and price. |
-| `get_esim_provider` | Returns the profile of one provider: company facts, plan features, App Store and Google Play ratings, a few public reviews in their original wording (without author names) and the results of the MyBestSim hands-on test when one has been validated. The full test detail is served to the AI platforms recognized by the server addresses their publishers make public; other clients receive a summary (whether the provider was tested, its overall score and the test dates). No prices and no ranking. |
+| `get_esim_provider` | Returns the profile of one provider: company facts, plan features, App Store and Google Play ratings, a few public reviews in their original wording (without author names) and the results of the MyBestSim hands-on test when one has been validated. The full test detail is served to the AI platforms the server recognizes; other clients receive a summary (whether the provider was tested, its overall score and the test dates). No prices and no ranking. |
 | `check_phone_esim_compatibility` | Says whether a phone model supports eSIM, from the MyBestSim list of phones checked for eSIM support, with the support by market of purchase when it differs (for example, an iPhone 16 bought in mainland China has no eSIM). A phone missing from the list is not reported as incompatible. |
 
 All tools are annotated `readOnlyHint: true` and `destructiveHint: false`.
+
+Full reference for each tool (inputs, output fields, errors and rate limits): [`docs/tools.md`](docs/tools.md).
 
 ## Connect
 
